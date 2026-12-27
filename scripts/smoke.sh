@@ -3,6 +3,7 @@
 # and request the main routes, one GitBook redirect and the Pagefind bundle.
 # Run after `bun run build`.
 set -euo pipefail
+unset UV_PYTHON_PREFERENCE UV_NO_MANAGED_PYTHON
 export UV_MANAGED_PYTHON=1
 port="${PORT:-$(uv run --no-project --python 3.15 python -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')}"
 base="http://127.0.0.1:${port}"
