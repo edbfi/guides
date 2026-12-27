@@ -3,7 +3,7 @@
 # and request the main routes, one GitBook redirect and the Pagefind bundle.
 # Run after `bun run build`.
 set -euo pipefail
-unset UV_PYTHON_PREFERENCE UV_NO_MANAGED_PYTHON
+unset UV_PYTHON_PREFERENCE UV_NO_MANAGED_PYTHON VIRTUAL_ENV CONDA_PREFIX
 export UV_MANAGED_PYTHON=1
 if [[ -n "${PORT:-}" ]]; then
   # Finish any Python download before the server readiness timeout starts.
