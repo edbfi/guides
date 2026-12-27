@@ -5,7 +5,13 @@
 set -euo pipefail
 unset UV_PYTHON_PREFERENCE UV_NO_MANAGED_PYTHON
 export UV_MANAGED_PYTHON=1
-port="${PORT:-$(uv run --no-project --python 3.15 python -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')}"
+if [[ -n "${PORT:-}" ]]; then
+  # Finish any Python download before the server readiness timeout starts.
+  uv run --no-project --python 3.15 python --version
+  port="$PORT"
+else
+  port="$(uv run --no-project --python 3.15 python -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
+fi
 base="http://127.0.0.1:${port}"
 work="$(mktemp -d)"
 server=''

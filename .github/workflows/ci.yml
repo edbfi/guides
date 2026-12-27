@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copy as .github/workflows/ci.yml; adapt commands, directories and runners to the repo.
-# Give each repo its own weekly minute. Every added PR job belongs in ci-ok. No paths: filter:
-# a skipped workflow leaves the required checks pending.
+# Add PR checks as steps in ci-ok. If checks need separate jobs, restore
+# ci-ok as an aggregate that requires all of them before merge and deploy.
+# Avoid path filters so required checks always run.
 name: CI
 on:
   pull_request:
