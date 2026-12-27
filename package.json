@@ -36,5 +36,10 @@
     "@biomejs/biome": "2.6.12",
     "svelte-check": "4.8.2",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-select": "7.0.0"
+    }
   }
 }
