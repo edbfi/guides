@@ -3,14 +3,15 @@
 # and request the main routes, one GitBook redirect and the Pagefind bundle.
 # Run after `bun run build`.
 set -euo pipefail
-port="${PORT:-$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')}"
+export UV_MANAGED_PYTHON=1
+port="${PORT:-$(uv run --no-project --python 3.15 python -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')}"
 base="http://127.0.0.1:${port}"
 work="$(mktemp -d)"
 server=''
 trap 'if [[ -n "$server" ]]; then kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; fi; rm -rf "$work"' EXIT
 
 [[ -f dist/index.html ]] || { echo "SMOKE FAILED: dist/index.html missing; run bun run build first"; exit 1; }
-python3 -u -m http.server "$port" --bind 127.0.0.1 --directory dist >"$work/server.log" 2>&1 &
+uv run --no-project --python 3.15 python -u -m http.server "$port" --bind 127.0.0.1 --directory dist >"$work/server.log" 2>&1 &
 server=$!
 # Ready only once this server has bound the port and answers: if it exits (e.g. the port is
 # taken), fail instead of testing whatever else listens there.

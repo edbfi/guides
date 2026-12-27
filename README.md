@@ -23,6 +23,8 @@ Bygget med [Astro](https://astro.build) + [Starlight](https://starlight.astro.bu
 
 ## Kom i gang
 
+Røgtesten kræver [uv](https://docs.astral.sh/uv/), som automatisk henter Python 3.15 ved behov.
+
 ```bash
 bun install      # installér afhængigheder
 bun run dev      # start udviklingsserver på http://localhost:4321
