@@ -22,12 +22,12 @@
     "@astrojs/mdx": "8.2.1",
     "@astrojs/starlight": "0.43.4",
     "@astrojs/svelte": "9.1.7",
-    "@fontsource-variable/inter": "6.0.1",
-    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource-variable/jetbrains-mono": "6.0.2",
     "@unocss/astro": "66.15.0",
-    "astro": "7.5.3",
+    "astro": "7.5.5",
     "sharp": "0.35.6",
-    "svelte": "5.63.0",
+    "svelte": "5.64.0",
     "unocss": "66.15.0"
   },
   "devDependencies": {
